@@ -18,7 +18,7 @@
   <!-- Fuera de línea -->
   <text x="20" y="22" class="lab">Fuera de línea (Kaggle, notebooks 01 a 05)</text>
   <rect x="20" y="34" width="190" height="56" rx="4" class="off"/>
-  <text x="115" y="56" class="t">Transacciones</text><text x="115" y="74" class="s">31.8 M compras, 12 semanas</text>
+  <text x="115" y="56" class="t">Transacciones</text><text x="115" y="74" class="s">3.66 M compras, últimas 12 semanas</text>
   <rect x="245" y="34" width="190" height="56" rx="4" class="off"/>
   <text x="340" y="56" class="t">Co-compras y ALS</text><text x="340" y="74" class="s">canastas, C = Bᵀ·B, factores</text>
   <rect x="470" y="34" width="190" height="56" rx="4" class="off"/>
