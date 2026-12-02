@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF9F6; --ink:#222222; --mute:#6E6D6A; --line:#DCDAD5; --red:#E50010;
+  --bg:#FAF9F6; --ink:#222222; --mute:#4A4946; --line:#DCDAD5; --red:#E50010;
   /* ponytail: una sola unidad de escala, limitada por el lado corto, para que todo quepa en cualquier proporción */
   --u:min(1vw, 1.7778vh);
   --serif:'Playfair Display', Georgia, serif;
@@ -25,12 +25,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;lett
 h1 i,h2 i,h3 i{font-weight:400}
 h2{font-size:clamp(2.1rem, calc(var(--u)*4.4), 6rem)}
 h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
-.label,.eyebrow,th,.chip{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.label,.eyebrow,th,.chip{font-size:clamp(.8rem, calc(var(--u)*.85), 1.05rem);letter-spacing:.15em;text-transform:uppercase;font-weight:500}
 .eyebrow{color:var(--mute);margin-bottom:calc(var(--u)*1.8)}
 .eyebrow b{color:var(--red);font-weight:600;margin-right:1em}
 .mute{color:var(--mute)}
-.body{font-size:clamp(.95rem, calc(var(--u)*1.12), 1.35rem);line-height:1.5;max-width:44ch}
-.small{font-size:clamp(.8rem, calc(var(--u)*.95), 1.1rem);line-height:1.5}
+.body{font-size:clamp(1.05rem, calc(var(--u)*1.3), 1.6rem);line-height:1.5;max-width:44ch}
+.small{font-size:clamp(.95rem, calc(var(--u)*1.15), 1.4rem);line-height:1.5}
 .rule{width:calc(var(--u)*4.5);height:2px;background:var(--red);margin:calc(var(--u)*2.2) 0}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .red{color:var(--red)}
@@ -74,7 +74,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
 .photo img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:center 18%}
 .photo figcaption{display:flex;justify-content:space-between;gap:1em;margin-top:calc(var(--u)*1);color:var(--mute)}
 
-.chip{display:inline-block;border:1px solid var(--ink);padding:.3em .65em;font-size:.66rem;line-height:1.2;white-space:nowrap}
+.chip{display:inline-block;border:1px solid var(--ink);padding:.3em .65em;font-size:clamp(.7rem, calc(var(--u)*.72), .9rem);line-height:1.2;white-space:nowrap}
 .chip.r{border-color:var(--red);color:var(--red)}
 .chip.k{background:var(--ink);color:var(--bg)}
 
@@ -88,9 +88,9 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
 .kpi small{font-size:.42em;letter-spacing:0;margin-left:.06em}
 
 /* ficha técnica */
-.ficha{width:100%;border-collapse:collapse;font-size:clamp(.88rem, calc(var(--u)*1.02), 1.25rem)}
+.ficha{width:100%;border-collapse:collapse;font-size:clamp(.95rem, calc(var(--u)*1.15), 1.4rem)}
 .ficha th{color:var(--mute);text-align:left;padding:0 calc(var(--u)*1.4) calc(var(--u)*.8) 0;border-bottom:1px solid var(--ink)}
-.ficha td{padding:calc(var(--u)*.95) calc(var(--u)*1.4) calc(var(--u)*.95) 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.ficha td{padding:calc(var(--u)*.7) calc(var(--u)*1.4) calc(var(--u)*.7) 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
 .ficha td.n,.ficha th.n{text-align:right;font-variant-numeric:tabular-nums lining-nums}
 .ficha td.i{color:var(--mute);width:3.2em;font-size:.75rem;letter-spacing:.15em;padding-top:calc(var(--u)*1.15)}
 .ficha tr.hi td{font-weight:600;border-bottom-color:var(--ink)}
@@ -128,12 +128,18 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
 .timeline>div:nth-child(3){border-color:var(--red)}
 .timeline .v{font-family:var(--serif);font-size:clamp(1.4rem, calc(var(--u)*2.4), 3rem);line-height:1.1;margin:calc(var(--u)*.5) 0 calc(var(--u)*.2)}
 
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.nums>div{padding:calc(var(--u)*1.2) calc(var(--u)*2) 0 0}
+.nums>div+div{padding-left:calc(var(--u)*2);border-left:1px solid var(--line)}
+.nums dt{font-family:var(--serif);font-size:clamp(2rem, calc(var(--u)*3.8), 5rem);line-height:1}
+.nums dd{margin-top:calc(var(--u)*.6);color:var(--mute)}
+
 /* 05 arquitectura */
 .arch svg{width:100%;height:100%;max-height:100%}
 .arch text{font-family:var(--sans);fill:var(--ink)}
 .arch .t{font-size:15px;font-weight:600;text-anchor:middle}
-.arch .s{font-size:12px;fill:var(--mute);text-anchor:middle}
-.arch .lab{font-size:10.5px;letter-spacing:.15em;fill:var(--mute)}
+.arch .s{font-size:12.5px;fill:var(--mute);text-anchor:middle}
+.arch .lab{font-size:11.5px;letter-spacing:.15em;fill:var(--mute)}
 .arch .box{fill:var(--bg);stroke:var(--ink);stroke-width:1}
 .arch .off{fill:var(--bg);stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
 .arch .code{fill:var(--ink);stroke:var(--ink)}
@@ -155,7 +161,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
 .care span.n{font-variant-numeric:tabular-nums}
 
 /* 07 ablación */
-.chart{--lw:calc(var(--u)*15);--vw:calc(var(--u)*4.2);--g:calc(var(--u)*1);position:relative;margin-top:calc(var(--u)*2.4);font-size:clamp(.8rem, calc(var(--u)*.95), 1.15rem)}
+.chart{--lw:calc(var(--u)*15);--vw:calc(var(--u)*4.2);--g:calc(var(--u)*1);position:relative;margin-top:calc(var(--u)*2.4);font-size:clamp(.85rem, calc(var(--u)*1.05), 1.25rem)}
 .row{display:grid;grid-template-columns:var(--lw) 1fr var(--vw);gap:var(--g);align-items:center;height:calc(var(--u)*2.05)}
 .row>span:first-child{text-align:right;color:var(--ink)}
 .row>span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
@@ -178,7 +184,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
 .look figure img{aspect-ratio:153/228;object-fit:cover;width:100%}
 .look .q{width:min(calc(var(--u)*13), 22vh)}
 .look .cs{display:grid;grid-template-columns:repeat(3, min(calc(var(--u)*8.4), 14.5vh));gap:calc(var(--u)*2) calc(var(--u)*1.6)}
-.look figcaption{margin-top:calc(var(--u)*.6);font-size:clamp(.72rem, calc(var(--u)*.85), 1rem);line-height:1.35}
+.look figcaption{margin-top:calc(var(--u)*.6);font-size:clamp(.8rem, calc(var(--u)*1), 1.2rem);line-height:1.35}
 .look figcaption b{display:block;font-weight:600;margin-top:.45em}
 .look figcaption span{color:var(--mute)}
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem, calc(var(--u)*2.2), 2.8rem);line-height:1.15;margin-bottom:calc(var(--u)*2.2)}
@@ -264,7 +270,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
     <div class="stack">
       <div>
         <p class="eyebrow"><b>01</b>Problema</p>
-        <h2 style="max-width:13ch">Recomendar como un estilista, no solo <i>predecir compras.</i></h2>
+        <h2 style="max-width:14ch">¿Qué problema <i>queremos resolver?</i></h2>
       </div>
       <div>
         <dl class="compare">
@@ -283,49 +289,28 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
   </div>
 </section>
 
-<!-- 03 · C · Datos, cifra tipo etiqueta -->
-<section class="slide">
-  <div class="wrap kpi-grid">
-    <div>
-      <p class="eyebrow"><b>02</b>Datos</p>
-      <h3 style="margin-bottom:calc(var(--u)*.6)">H&amp;M Personalized Fashion Recommendations</h3>
-      <p class="small mute" style="margin-bottom:calc(var(--u)*3.4)">Competencia de Kaggle · dataset público · decenas de GB</p>
-      <div class="tag">
-        <div class="tag-row label"><span>Ref. 2018 / 2020</span><span>Transacciones</span></div>
-        <div class="kpi num">31.8<small>M</small></div>
-        <div class="tag-row label"><span>Septiembre 2018 &rarr; septiembre 2020</span><span>Compras</span></div>
-      </div>
-    </div>
-    <dl class="specs">
-      <div><dt>Artículos</dt><dd class="num">105,542</dd></div>
-      <div><dt>Clientes</dt><dd class="num">1.37 M</dd></div>
-      <div><dt>Fotos de producto</dt><dd class="num">105,100</dd></div>
-      <div><dt>Artículos sin foto</dt><dd class="num">442</dd></div>
-      <div><dt>Única columna con faltantes</dt><dd style="font-family:var(--sans);font-size:clamp(.9rem, calc(var(--u)*1.05), 1.25rem)">detail_desc &nbsp;<span class="mute">416</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 04 · D · Partición y catálogo, ficha técnica -->
+<!-- 03 · D · Datos y partición -->
 <section class="slide">
   <div class="wrap stack">
     <div>
-      <p class="eyebrow"><b>02</b>Datos · partición</p>
-      <h2>Entrenar con el pasado, <i>validar con la semana siguiente.</i></h2>
+      <p class="eyebrow"><b>02</b>Datos</p>
+      <h2>Los datos y <i>cómo los separamos</i></h2>
+      <p class="small mute" style="margin-top:calc(var(--u)*1.2);max-width:95ch">Usamos el dataset público de la competencia H&amp;M Personalized Fashion Recommendations de Kaggle, que pesa decenas de GB. Solo 442 artículos no tienen foto y la única columna con faltantes es la descripción, con 416.</p>
     </div>
-    <div class="timeline">
-      <div><p class="label mute">Sep 2018 &rarr; jun 2020</p><p class="v">Historial completo</p><p class="small mute">31.8 M compras en total</p></div>
-      <div><p class="label">Últimas 12 semanas</p><p class="v num">3.66 M</p><p class="small mute">compras para entrenar</p></div>
-      <div><p class="label red">16 &rarr; 22 sep 2020</p><p class="v num">240,311</p><p class="small mute">compras de validación · 68,984 clientes</p></div>
+    <dl class="nums">
+      <div><dt class="num red">31.8 M</dt><dd class="label">Compras, sep 2018 a sep 2020</dd></div>
+      <div><dt class="num">105,542</dt><dd class="label">Artículos</dd></div>
+      <div><dt class="num">1.37 M</dt><dd class="label">Clientes</dd></div>
+      <div><dt class="num">28,966</dt><dd class="label">Artículos en el catálogo disponible</dd></div>
+    </dl>
+    <div>
+      <div class="timeline">
+        <div><p class="label mute">Sep 2018 &rarr; jun 2020</p><p class="v">Historial completo</p><p class="small mute">31.8 M compras en total</p></div>
+        <div><p class="label">Últimas 12 semanas</p><p class="v num">3.66 M</p><p class="small mute">compras para entrenar</p></div>
+        <div><p class="label red">16 &rarr; 22 sep 2020</p><p class="v num">240,311</p><p class="small mute">compras de validación · 68,984 clientes</p></div>
+      </div>
+      <p class="small mute" style="margin-top:calc(var(--u)*2);max-width:110ch">Separamos por fecha, así que el modelo nunca ve compras del futuro. El catálogo disponible son los artículos con imagen que se vendieron en las últimas 4 semanas de entrenamiento. Cubre cerca del 96 % de las compras de validación y de ahí salen todas las recomendaciones.</p>
     </div>
-    <table class="ficha">
-      <thead><tr><th></th><th>Decisión</th><th>Definición</th><th class="n">Valor</th></tr></thead>
-      <tbody>
-        <tr><td class="i">01</td><td><b>Partición temporal</b></td><td>Se separa por fecha. El modelo nunca ve compras del futuro.</td><td class="n">Sin fuga</td></tr>
-        <tr><td class="i">02</td><td><b>Catálogo disponible</b></td><td>Artículos con imagen vendidos en las últimas 4 semanas. Todo lo que recomienda el chat sale de aquí.</td><td class="n">28,966</td></tr>
-        <tr><td class="i">03</td><td><b>Cobertura</b></td><td>Compras de validación que caen dentro del catálogo disponible.</td><td class="n">&asymp; 96 %</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
@@ -335,7 +320,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
     <div class="stack">
       <div>
         <p class="eyebrow"><b>03</b>Arquitectura</p>
-        <h2>Fuera de línea <i>y en línea.</i></h2>
+        <h2>Cómo está <i>construido el sistema</i></h2>
       </div>
       <ul class="legend small">
         <li><span class="sw off"></span><span><b>Fuera de línea.</b> Kaggle, notebooks 01 a 05. Se calcula una vez.</span></li>
@@ -352,7 +337,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
           <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E6D6A"/></marker>
         </defs>
         <text x="20" y="20" class="lab">FUERA DE LÍNEA · KAGGLE · NOTEBOOKS 01–05</text>
-        <rect x="20" y="34" width="190" height="56" class="off"/><text x="115" y="58" class="t">Transacciones</text><text x="115" y="76" class="s">31.8 M compras, 12 semanas</text>
+        <rect x="20" y="34" width="190" height="56" class="off"/><text x="115" y="58" class="t">Transacciones</text><text x="115" y="76" class="s">últimas 12 semanas, 3.66 M</text>
         <rect x="245" y="34" width="190" height="56" class="off"/><text x="340" y="58" class="t">Co-compras y ALS</text><text x="340" y="76" class="s">canastas, C = Bᵀ·B, factores</text>
         <rect x="470" y="34" width="190" height="56" class="off"/><text x="565" y="58" class="t">Imágenes del catálogo</text><text x="565" y="76" class="s">105 mil fotos de producto</text>
         <rect x="695" y="34" width="185" height="56" class="off"/><text x="787" y="58" class="t">Fashion-CLIP</text><text x="787" y="76" class="s">embeddings de 512 dim.</text>
@@ -393,8 +378,8 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
   <div class="wrap stack">
     <div>
       <p class="eyebrow"><b>04</b>Recomendación y métricas</p>
-      <h2>Cinco señales, <i>un solo puntaje.</i></h2>
-      <p class="small mute" style="margin-top:calc(var(--u)*1.2)">Cada señal se normaliza entre 0 y 1 por cliente. Pesos ajustados en la mitad A de los clientes y medidos en la mitad B (34,492 clientes), que nunca se usó para ajustar.</p>
+      <h2>Recomendación <i>para un cliente</i></h2>
+      <p class="small mute" style="margin-top:calc(var(--u)*1.2)">Combinamos cinco señales en un solo puntaje. Cada una se normaliza entre 0 y 1 por cliente, los pesos se ajustaron con la mitad A de los clientes y medimos con la mitad B (34,492 clientes), que nunca se usó para ajustar.</p>
     </div>
     <div class="split" style="grid-template-columns:7fr 3fr;height:auto;align-items:end">
       <div>
@@ -417,49 +402,8 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
         <p class="label mute">MAP@12 sobre el mejor baseline</p>
         <p class="kpi num" style="font-size:clamp(4rem, calc(var(--u)*9), 11rem)">+7.7<small>%</small></p>
         <p class="small mute">0.0281 contra 0.0261. En recall@12 la mejora es de 15 %.</p>
+        <p class="small" style="margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1.2);border-top:1px solid var(--line)">Si quitamos la recompra, el MAP@12 cae a 0.0141. La similitud visual casi no mueve esta métrica, pero en el chat es la señal principal.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 · B · Ablación 60/40 -->
-<section class="slide">
-  <div class="wrap split s64">
-    <div>
-      <p class="eyebrow"><b>04</b>Ablación · MAP@12, mitad B</p>
-      <h2>Quitar una señal <i>a la vez.</i></h2>
-      <div class="chart">
-        <div class="baseline"><span class="label">Mejor baseline 0.0261</span></div>
-        <div class="grp label">Baselines</div>
-        <div class="row base" style="--v:.0085"><span>Popularidad</span><span class="bar-t"><i></i></span><span>0.0085</span></div>
-        <div class="row base" style="--v:.0261"><span>Recompra + popularidad</span><span class="bar-t"><i></i></span><span>0.0261</span></div>
-        <div class="grp label">Señal sola</div>
-        <div class="row solo" style="--v:.0260"><span>Recompra</span><span class="bar-t"><i></i></span><span>0.0260</span></div>
-        <div class="row solo" style="--v:.0132"><span>Co-compra</span><span class="bar-t"><i></i></span><span>0.0132</span></div>
-        <div class="row solo" style="--v:.0052"><span>Similitud visual</span><span class="bar-t"><i></i></span><span>0.0052</span></div>
-        <div class="row solo" style="--v:.0150"><span>ALS</span><span class="bar-t"><i></i></span><span>0.0150</span></div>
-        <div class="grp label">Fusión</div>
-        <div class="row fus" style="--v:.0281"><span>Pesos ajustados</span><span class="bar-t"><i></i></span><span>0.0281</span></div>
-        <div class="grp label">Fusión sin&hellip;</div>
-        <div class="row" style="--v:.0141"><span>Recompra</span><span class="bar-t"><i></i></span><span>0.0141</span></div>
-        <div class="row" style="--v:.0275"><span>Co-compra</span><span class="bar-t"><i></i></span><span>0.0275</span></div>
-        <div class="row" style="--v:.0280"><span>Similitud visual</span><span class="bar-t"><i></i></span><span>0.0280</span></div>
-        <div class="row" style="--v:.0279"><span>ALS</span><span class="bar-t"><i></i></span><span>0.0279</span></div>
-        <div class="row" style="--v:.0280"><span>Popularidad</span><span class="bar-t"><i></i></span><span>0.0280</span></div>
-      </div>
-    </div>
-    <div class="stack" style="justify-content:center">
-      <div class="why">
-        <div>
-          <h3>Por qué gana <i>la recompra</i></h3>
-          <p class="body">En H&amp;M la gente vuelve a comprar: otro color, otra talla, el mismo básico. Sin recompra, el MAP@12 cae de 0.0281 a 0.0141.</p>
-        </div>
-        <div>
-          <h3>Por qué la similitud visual <i>sí importa</i></h3>
-          <p class="body">Casi no mueve el MAP@12, porque esa métrica mide recompras. En el chat el punto de partida es una foto nueva, y ahí la similitud es la señal principal.</p>
-        </div>
-      </div>
-      <p class="small mute" style="margin-top:calc(var(--u)*2)">Techo de candidatos: 11.7 % de las compras reales. Ningún ajuste de pesos puede pasar de ahí.</p>
     </div>
   </div>
 </section>
@@ -469,7 +413,8 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
   <div class="wrap kpi-grid" style="grid-template-columns:1fr 1.05fr">
     <div>
       <p class="eyebrow"><b>05</b>Búsqueda multimodal</p>
-      <h3 style="margin-bottom:calc(var(--u)*3.2);max-width:18ch">Escribir “black leather jacket” y <i>encontrarla en fotos.</i></h3>
+      <h3 style="margin-bottom:calc(var(--u)*.8);max-width:18ch">Búsqueda por texto <i>y por imagen</i></h3>
+      <p class="small mute" style="margin-bottom:calc(var(--u)*3.2);max-width:40ch">Por ejemplo, escribimos “black leather jacket” y la encontramos entre las fotos del catálogo.</p>
       <div class="tag">
         <div class="tag-row label"><span>Texto &rarr; imagen</span><span>Top 10</span></div>
         <div class="kpi num">88<small>%</small></div>
@@ -487,7 +432,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
         </tbody>
       </table>
       <ul class="steps small" style="margin-top:calc(var(--u)*3)">
-        <li><span class="label">01</span><span>Fashion-CLIP, ViT-B/32: foto y texto en el mismo espacio de 512 dimensiones.</span></li>
+        <li><span class="label">01</span><span>Fashion-CLIP (ViT-B/32) pone foto y texto en el mismo espacio de 512 dimensiones.</span></li>
         <li><span class="label">02</span><span>Búsqueda exacta por producto punto, &asymp; 20 ms. Con 105 mil vectores FAISS no se justifica.</span></li>
         <li><span class="label">03</span><span>Las consultas se traducen al inglés, porque CLIP entiende mal el español.</span></li>
       </ul>
@@ -501,13 +446,13 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
     <div class="stack">
       <div>
         <p class="eyebrow"><b>05</b>Complementos</p>
-        <h2>Lo que se <i>compra junto.</i></h2>
+        <h2>Complementos <i>a partir de compras reales</i></h2>
       </div>
       <div>
         <ol class="steps small">
           <li><span class="label">01</span><span>Canasta = cliente + día, con 30 artículos o menos. Quedan 1.1 M canastas.</span></li>
-          <li><span class="label">02</span><span>C = Bᵀ·B con matrices dispersas: 10 M pares, 38 % complementarios.</span></li>
-          <li><span class="label">03</span><span>Complemento: otro grupo de producto, misma línea.</span></li>
+          <li><span class="label">02</span><span>C = Bᵀ·B con matrices dispersas. Salen 10 M pares y el 38 % son complementarios.</span></li>
+          <li><span class="label">03</span><span>Un complemento es de otro grupo de producto y de la misma línea.</span></li>
         </ol>
         <dl class="duo">
           <div><dt class="num red">0.105</dt><dd class="label">Recall@12 · co-compra</dd></div>
@@ -535,32 +480,20 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
   </div>
 </section>
 
-<!-- 10 · A · Idea clave, tipografía monumental -->
-<section class="slide">
-  <div class="wrap stack">
-    <p class="eyebrow"><b>06</b>El chat · la idea clave</p>
-    <div>
-      <h2 class="state">El LLM <i>interpreta.</i><br>El código <i>decide.</i></h2>
-      <div class="rule"></div>
-      <p class="body">El modelo de lenguaje entiende el mensaje y redacta la respuesta. Qué prendas se muestran lo deciden componentes que se pueden medir: similitud visual, compras reales y reglas de outfit.</p>
-    </div>
-    <p class="label mute" style="text-align:right">Qwen2.5-VL 7B en Kaggle · Qwen3.6-35B-A3B local en la demo</p>
-  </div>
-</section>
-
 <!-- 11 · D · Un turno, cinco pasos -->
 <section class="slide">
   <div class="wrap stack">
     <div>
-      <p class="eyebrow"><b>06</b>El chat · un turno</p>
-      <h2>Cinco pasos, <i>el código tiene la última palabra.</i></h2>
+      <p class="eyebrow"><b>06</b>El chat</p>
+      <h2>Qué hace el LLM <i>y qué hace el código</i></h2>
+      <p class="small mute" style="margin-top:calc(var(--u)*1.2);max-width:100ch">El modelo de lenguaje entiende el mensaje y redacta la respuesta, pero las prendas que se muestran las eligen componentes que sí podemos medir. Usamos Qwen2.5-VL 7B en Kaggle y Qwen3.6-35B-A3B local en la demo.</p>
     </div>
     <table class="ficha">
       <thead><tr><th></th><th>Paso</th><th>Qué pasa</th><th>Quién decide</th></tr></thead>
       <tbody>
         <tr><td class="i">01</td><td><b>Análisis de imagen</b></td><td>Vector CLIP, ¿es moda? (umbral 0.6, 99.7 % de exactitud) y atributos con el VLM.</td><td><span class="chip">CLIP + VLM</span></td></tr>
-        <tr><td class="i">02</td><td><b>Planificación</b></td><td>Campos fijos: intención, prenda, color, línea, complemento. Un color solo se acepta si el mensaje lo menciona.</td><td><span class="chip r">LLM propone</span> <span class="chip k">Código valida</span></td></tr>
-        <tr><td class="i">03</td><td><b>Recuperación</b></td><td>Similares, co-compras y reglas: sin básicos, nada de pantalón con vestido, máximo 2 por tipo.</td><td><span class="chip k">Código</span></td></tr>
+        <tr><td class="i">02</td><td><b>Planificación</b></td><td>Campos fijos (intención, prenda, color, línea y complemento). Un color solo se acepta si el mensaje lo menciona.</td><td><span class="chip r">LLM propone</span> <span class="chip k">Código valida</span></td></tr>
+        <tr><td class="i">03</td><td><b>Recuperación</b></td><td>Similares y co-compras con reglas de outfit, como no proponer básicos, no poner pantalón con vestido y no más de 2 del mismo tipo.</td><td><span class="chip k">Código</span></td></tr>
         <tr><td class="i">04</td><td><b>Redacción</b></td><td>Explica los candidatos citando cada artículo por su ID.</td><td><span class="chip r">LLM</span></td></tr>
         <tr class="hi"><td class="i">05</td><td><b>Validación de IDs</b></td><td>Todo ID que no esté entre los candidatos se elimina, igual que las marcas ajenas. Los avisos los escribe el código.</td><td><span class="chip k">Código</span></td></tr>
       </tbody>
@@ -574,6 +507,7 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
     <div class="kpi-grid" style="height:auto;align-items:end;grid-template-columns:1fr 1.15fr">
       <div>
         <p class="eyebrow"><b>06</b>El chat · evaluación automática</p>
+        <h2 style="margin-bottom:calc(var(--u)*2.4)">Cómo evaluamos <i>el chat</i></h2>
         <div class="tag">
           <div class="tag-row label"><span>6 escenarios · 12 turnos</span><span>Qwen2.5-VL 7B</span></div>
           <div class="kpi num">97<small>%</small></div>
@@ -587,13 +521,32 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
         <div><dt class="num">100 %</dt><dd class="small">complementos sin básicos (ropa interior, calcetines, pijamas)</dd></div>
       </dl>
     </div>
-    <div class="evo">
-      <div><p class="label mute">Versión 1</p><p class="v">Sin medir</p></div>
-      <div><p class="label mute">Versión 2</p><p class="v num">89 %</p></div>
-      <div><p class="label mute">Versión 3</p><p class="v num">97 %</p></div>
-      <div><p class="label mute">Versión 4</p><p class="v num">97 %</p></div>
-      <div><p class="label mute">Lección</p><p class="small" style="margin-top:.5em">Cada decisión que pasó del modelo al código subió la calidad y se volvió medible.</p></div>
+    <div class="evo" style="grid-template-columns:1fr 1fr 1fr 2.2fr">
+      <div><p class="label mute">Turno completo, GPU T4</p><p class="v num">9.8 s</p></div>
+      <div><p class="label mute">Recuperación</p><p class="v num">&lt; 0.2 s</p></div>
+      <div><p class="label mute">Laptop, sin el LLM</p><p class="v num">0.2 a 0.35 s</p></div>
+      <div><p class="label mute">Latencia</p><p class="small" style="margin-top:.5em">Casi todo el tiempo de un turno es del modelo de lenguaje. La búsqueda de prendas es casi instantánea.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- 14 · D · Limitaciones -->
+<section class="slide">
+  <div class="wrap stack">
+    <div>
+      <p class="eyebrow"><b>07</b>Limitaciones</p>
+      <h2>Limitaciones <i>y trabajo futuro</i></h2>
+    </div>
+    <table class="ficha">
+      <thead><tr><th></th><th>Limitación</th><th>Siguiente paso</th></tr></thead>
+      <tbody>
+        <tr><td class="i">01</td><td>Techo de candidatos de 11.7 % en el modo cliente</td><td>Re-ranker entrenado (LightGBM) con más variables</td></tr>
+        <tr><td class="i">02</td><td>Las co-compras no garantizan estilo y las reglas solo cubren lo obvio</td><td>Aprender compatibilidad entre prendas para outfits completos</td></tr>
+        <tr><td class="i">03</td><td>Umbrales calibrados con fotos de producto en fondo blanco</td><td>Calibrar con fotos tomadas con celular</td></tr>
+        <tr><td class="i">04</td><td>El conjunto de prueba del chat es pequeño (12 turnos)</td><td>Evaluar con usuarios reales</td></tr>
+        <tr><td class="i">05</td><td>Catálogo de 2020 sin tallas, precios ni inventario</td><td class="mute">Fuera del alcance del dataset</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -606,8 +559,8 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
     </figure>
     <div class="stack">
       <div>
-        <p class="eyebrow"><b>07</b>Demo en vivo</p>
-        <h2>Pruébalo en la <i>tienda HyM.</i></h2>
+        <p class="eyebrow"><b>08</b>Demo en vivo</p>
+        <h2>Demostración <i>de la aplicación</i></h2>
       </div>
       <ol class="script">
         <li><span class="label">01</span><p>Combinar una prenda del catálogo</p></li>
@@ -618,26 +571,6 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
       </ol>
       <p class="small mute">FastAPI + HTML · Qwen3.6-35B-A3B local con Lemonade · paquete de datos de 494 MB · corre en una laptop</p>
     </div>
-  </div>
-</section>
-
-<!-- 14 · D · Limitaciones -->
-<section class="slide">
-  <div class="wrap stack">
-    <div>
-      <p class="eyebrow"><b>08</b>Limitaciones</p>
-      <h2>Lo que falta <i>y qué haríamos.</i></h2>
-    </div>
-    <table class="ficha">
-      <thead><tr><th></th><th>Limitación</th><th>Siguiente paso</th></tr></thead>
-      <tbody>
-        <tr><td class="i">01</td><td>Techo de candidatos de 11.7 % en el modo cliente</td><td>Re-ranker entrenado (LightGBM) con más variables</td></tr>
-        <tr><td class="i">02</td><td>Las co-compras no garantizan estilo; las reglas cubren lo obvio</td><td>Aprender compatibilidad entre prendas para outfits completos</td></tr>
-        <tr><td class="i">03</td><td>Umbrales calibrados con fotos de producto en fondo blanco</td><td>Calibrar con fotos tomadas con celular</td></tr>
-        <tr><td class="i">04</td><td>El conjunto de prueba del chat es pequeño (12 turnos)</td><td>Evaluar con usuarios reales</td></tr>
-        <tr><td class="i">05</td><td>Catálogo de 2020 sin tallas, precios ni inventario</td><td class="mute">Fuera del alcance del dataset</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
@@ -654,6 +587,48 @@ h3{font-size:clamp(1.4rem, calc(var(--u)*2.2), 3rem)}
       <div><dt class="num">0.105</dt><dd class="label">Recall complementos</dd></div>
       <div><dt class="num">97 %</dt><dd class="label">Fidelidad del chat</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- 16 · B · Respaldo, ablación -->
+<section class="slide">
+  <div class="wrap split s64">
+    <div>
+      <p class="eyebrow"><b>A</b>Respaldo · ablación, MAP@12 mitad B</p>
+      <h2>Ablación <i>de la fusión</i></h2>
+      <div class="chart">
+        <div class="baseline"><span class="label">Mejor baseline 0.0261</span></div>
+        <div class="grp label">Baselines</div>
+        <div class="row base" style="--v:.0085"><span>Popularidad</span><span class="bar-t"><i></i></span><span>0.0085</span></div>
+        <div class="row base" style="--v:.0261"><span>Recompra + popularidad</span><span class="bar-t"><i></i></span><span>0.0261</span></div>
+        <div class="grp label">Señal sola</div>
+        <div class="row solo" style="--v:.0260"><span>Recompra</span><span class="bar-t"><i></i></span><span>0.0260</span></div>
+        <div class="row solo" style="--v:.0132"><span>Co-compra</span><span class="bar-t"><i></i></span><span>0.0132</span></div>
+        <div class="row solo" style="--v:.0052"><span>Similitud visual</span><span class="bar-t"><i></i></span><span>0.0052</span></div>
+        <div class="row solo" style="--v:.0150"><span>ALS</span><span class="bar-t"><i></i></span><span>0.0150</span></div>
+        <div class="grp label">Fusión</div>
+        <div class="row fus" style="--v:.0281"><span>Pesos ajustados</span><span class="bar-t"><i></i></span><span>0.0281</span></div>
+        <div class="grp label">Fusión sin&hellip;</div>
+        <div class="row" style="--v:.0141"><span>Recompra</span><span class="bar-t"><i></i></span><span>0.0141</span></div>
+        <div class="row" style="--v:.0275"><span>Co-compra</span><span class="bar-t"><i></i></span><span>0.0275</span></div>
+        <div class="row" style="--v:.0280"><span>Similitud visual</span><span class="bar-t"><i></i></span><span>0.0280</span></div>
+        <div class="row" style="--v:.0279"><span>ALS</span><span class="bar-t"><i></i></span><span>0.0279</span></div>
+        <div class="row" style="--v:.0280"><span>Popularidad</span><span class="bar-t"><i></i></span><span>0.0280</span></div>
+      </div>
+    </div>
+    <div class="stack" style="justify-content:center">
+      <div class="why">
+        <div>
+          <h3>La recompra es <i>la señal más fuerte</i></h3>
+          <p class="body">En H&amp;M la gente vuelve a comprar el mismo básico en otro color o en otra talla. Sin recompra, el MAP@12 cae de 0.0281 a 0.0141.</p>
+        </div>
+        <div>
+          <h3>La similitud visual <i>sirve en el chat</i></h3>
+          <p class="body">Casi no mueve el MAP@12, porque esa métrica mide recompras. En el chat el punto de partida es una foto nueva, y ahí la similitud es la señal principal.</p>
+        </div>
+      </div>
+      <p class="small mute" style="margin-top:calc(var(--u)*2)">El techo de candidatos es de 11.7 % de las compras reales de clientes con historial, así que ningún ajuste de pesos puede pasar de ahí.</p>
+    </div>
   </div>
 </section>
 
